@@ -1,6 +1,8 @@
 from datetime import datetime
+from decimal import Decimal
 from enum import Enum
-from pydantic import BaseModel, Field, field_validator
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class DataSource(str, Enum):
@@ -10,64 +12,100 @@ class DataSource(str, Enum):
 
 
 class ConversionRequest(BaseModel):
-    from_currency: str = Field(
-        ...,
-        min_length=3,
-        max_length=3,
-        description="Código ISO da moeda de origem (ex: USD)",
-        examples=["USD"],
-    )
-    to_currency: str = Field(
-        ...,
-        min_length=3,
-        max_length=3,
-        description="Código ISO da moeda de destino (ex: BRL)",
-        examples=["BRL"],
-    )
-    amount: float = Field(
-        ...,
+    model_config = ConfigDict(populate_by_name=True)
+
+    from_currency: str = Field(alias="from", description="Moeda de origem, ex.: USD")
+    to_currency: str = Field(alias="to", description="Moeda de destino, ex.: BRL")
+    amount: Decimal = Field(
         gt=0,
-        description="Valor monetário a ser convertido (deve ser maior que zero)",
-        examples=[100.0],
+        le=Decimal("1000000000000"),
+        max_digits=24,
+        decimal_places=8,
+        description="Valor positivo, até 1 trilhão e 8 casas decimais",
     )
 
-    @field_validator("from_currency", "to_currency")
+    @field_validator("from_currency", "to_currency", mode="before")
     @classmethod
-    def normalize_currency_code(cls, value: str) -> str:
-        cleaned = value.strip().upper()
-        if not cleaned.isalpha():
-            raise ValueError("O código da moeda deve conter apenas 3 letras (ex: USD, BRL).")
-        return cleaned
+    def normalize_currency(cls, value):
+        return normalize_currency(value)
 
 
 class ConversionResponse(BaseModel):
-    from_currency: str = Field(..., description="Moeda de origem", examples=["USD"])
-    to_currency: str = Field(..., description="Moeda de destino", examples=["BRL"])
-    original_amount: float = Field(..., description="Valor original enviado", examples=[100.0])
-    converted_amount: float = Field(..., description="Valor final convertido", examples=[580.5])
-    exchange_rate: float = Field(..., description="Taxa de câmbio aplicada", examples=[5.805])
-    source: DataSource = Field(
-        ...,
-        description="Origem da cotação utilizada (api externa, cache de fallback ou mesma moeda)",
-        examples=[DataSource.EXTERNAL_API],
+    from_currency: str
+    to_currency: str
+    original_amount: Decimal
+    converted_amount: Decimal = Field(description="Duas casas decimais, ROUND_HALF_UP")
+    exchange_rate: Decimal
+    source: DataSource
+    timestamp: datetime = Field(description="Data UTC da cotação utilizada")
+
+
+class ConversionItem(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    amount: Decimal = Field(
+        gt=0,
+        le=Decimal("1000000000000"),
+        max_digits=24,
+        decimal_places=8,
+        description="Valor unitário na moeda de origem",
     )
-    timestamp: datetime = Field(
-        ...,
-        description="Data e hora (UTC) da cotação utilizada no cálculo",
-    )
+    currency: str
+    quantity: int = Field(default=1, ge=1, le=99, strict=True)
+
+    @field_validator("name")
+    @classmethod
+    def clean_name(cls, value):
+        if not value.strip():
+            raise ValueError("Informe o nome do item.")
+        return value.strip()
+
+    @field_validator("currency", mode="before")
+    @classmethod
+    def normalize_currency(cls, value):
+        return normalize_currency(value)
+
+
+class BatchConversionRequest(BaseModel):
+    to_currency: str
+    items: list[ConversionItem] = Field(min_length=1, max_length=100)
+
+    @field_validator("to_currency", mode="before")
+    @classmethod
+    def normalize_currency(cls, value):
+        return normalize_currency(value)
+
+
+class ConvertedItem(BaseModel):
+    name: str
+    currency: str
+    unit_amount: Decimal
+    quantity: int
+    original_amount: Decimal
+    converted_amount: Decimal
+    exchange_rate: Decimal
+    source: DataSource
+    timestamp: datetime
+
+
+class BatchConversionResponse(BaseModel):
+    to_currency: str
+    items: list[ConvertedItem]
+    total_amount: Decimal = Field(description="Soma dos itens já arredondados para 2 casas")
+    used_cache: bool
 
 
 class HealthResponse(BaseModel):
-    status: str = Field(..., description="Estado geral do serviço", examples=["healthy"])
-    service: str = Field(..., description="Nome do serviço", examples=["Converter Service"])
-    version: str = Field(..., description="Versão atual da API", examples=["1.0.0"])
-    circuit_breaker_state: str = Field(
-        ...,
-        description="Estado atual do Circuit Breaker (closed, open ou half-open)",
-        examples=["closed"],
-    )
-    cached_pairs: list[str] = Field(
-        default_factory=list,
-        description="Lista de pares de moedas atualmente armazenados em cache",
-        examples=[["USD-BRL", "EUR-BRL"]],
-    )
+    status: str
+    service: str
+    version: str
+    circuit_breaker_state: str
+    cached_pairs: list[str]
+
+
+def normalize_currency(value):
+    if not isinstance(value, str):
+        raise ValueError("A moeda deve conter 3 letras, como USD ou BRL.")
+    currency = value.strip().upper()
+    if len(currency) != 3 or not currency.isascii() or not currency.isalpha():
+        raise ValueError("A moeda deve conter 3 letras, como USD ou BRL.")
+    return currency
