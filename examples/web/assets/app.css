@@ -1,0 +1,331 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #222;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+.example-label {
+  padding: 7px 20px;
+  background: #e5e5e5;
+  color: #555;
+  text-align: center;
+  font-size: 14px;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #ccc;
+}
+
+.header-content, main, footer {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px;
+}
+
+.header-content, nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-name {
+  color: #245ac5;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a {
+  color: #245ac5;
+  text-underline-offset: 3px;
+}
+
+nav a {
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 22px;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+.breadcrumb, .small-text {
+  color: #666;
+  font-size: 14px;
+}
+
+.breadcrumb {
+  margin-top: 0;
+}
+
+.travel-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.panel {
+  padding: 24px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.product-placeholder {
+  padding: 28px 12px;
+  margin-bottom: 20px;
+  background: #e9e9e9;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.products h2 {
+  font-size: 20px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+.items-table {
+  min-width: 580px;
+}
+
+.results-table {
+  min-width: 560px;
+}
+
+table input, table select {
+  padding: 8px;
+  font-size: 14px;
+}
+
+.item-name {
+  min-width: 120px;
+}
+
+.item-amount {
+  min-width: 100px;
+}
+
+.item-quantity {
+  width: 68px;
+}
+
+.item-currency {
+  min-width: 76px;
+}
+
+.remove-item, .secondary-button {
+  margin-top: 0;
+  background: white;
+  color: #333;
+  border-color: #aaa;
+  font-size: 14px;
+}
+
+.secondary-button {
+  margin-top: 16px;
+  width: auto;
+}
+
+.results-table td:last-child {
+  color: #555;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: 28px;
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+
+input, select, button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  font: inherit;
+}
+
+input[readonly] {
+  background: #eee;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+}
+
+.field-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  margin-top: 22px;
+  background: #245ac5;
+  border-color: #245ac5;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid #92b6ff;
+  outline-offset: 2px;
+}
+
+#message:empty {
+  display: none;
+}
+
+#message.error {
+  color: #a12721;
+}
+
+#output {
+  margin-top: 22px;
+  border-top: 1px solid #ddd;
+}
+
+#result {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+#quote {
+  color: #555;
+  font-size: 14px;
+}
+
+.destination-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 28px;
+  margin-bottom: 28px;
+  background: #e5ebf2;
+  border: 1px solid #c8d0da;
+}
+
+.destination-banner h1 {
+  margin-bottom: 12px;
+}
+
+.destination-picture {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.travel-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.trip-summary dt {
+  color: #666;
+  font-size: 14px;
+}
+
+.trip-summary dd {
+  margin: 0 0 16px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+footer {
+  margin-top: 20px;
+  border-top: 1px solid #ccc;
+  color: #666;
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .header-content, footer, .destination-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .products, .travel-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-picture {
+    align-self: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-content, main, footer {
+    padding: 18px;
+  }
+
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

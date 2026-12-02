@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Viagem Exemplo — Orçamento para Lisboa</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/viagem.js" defer></script>
+</head>
+<body>
+  <div class="example-label">Protótipo de demonstração · Reuso do conversor de moedas</div>
+  <header>
+    <div class="header-content">
+      <a class="site-name" href="/demos/viagem">Viagem Exemplo</a>
+      <nav aria-label="Menu de viagens">
+        <a href="#destino">Destino</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="/demos/loja">Exemplo de loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="destination-banner" id="destino">
+      <div>
+        <p class="small-text">Portugal · Destino ilustrativo</p>
+        <h1>Planeje sua viagem a Lisboa</h1>
+        <p>Organize os gastos em moedas diferentes e descubra quanto reservar na sua moeda.</p>
+      </div>
+      <div class="destination-picture">
+        <svg viewBox="0 0 240 130" width="240" height="130" role="img" aria-label="Ilustração simples de uma cidade">
+          <circle cx="191" cy="29" r="18" fill="#c8c8c8"/>
+          <path d="M10 120h220" stroke="#888" stroke-width="3"/>
+          <path d="M25 120V60h40v60m13 0V35h43v85m14 0V70h38v50m13 0V80h28v40" fill="#d5d5d5" stroke="#888" stroke-width="3"/>
+          <path d="M89 35V19h20v16M36 78h17m-17 19h17m36-40h20m-20 21h20m-20 20h20m36-12h17" stroke="#888" stroke-width="4"/>
+        </svg>
+        <span>Imagem ilustrativa do destino</span>
+      </div>
+    </section>
+
+    <div class="travel-layout">
+      <section class="panel" id="orcamento">
+        <h2>Gastos previstos</h2>
+        <p>Edite o nome, valor e moeda de cada despesa. Use a quantidade para repetir diárias ou outros gastos.</p>
+        <form id="converter" data-context="travel">
+          <div class="table-scroll">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Valor unitário</th>
+                  <th scope="col">Moeda</th>
+                  <th scope="col">Qtd.</th>
+                  <th scope="col">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="items"></tbody>
+            </table>
+          </div>
+          <button type="button" id="add-expense" class="secondary-button">Adicionar despesa</button>
+          <label for="to">Moeda do total</label>
+          <select id="to">
+            <option value="BRL">BRL — Real</option>
+            <option value="USD">USD — Dólar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — Libra</option>
+          </select>
+          <button type="submit">Converter orçamento</button>
+        </form>
+
+        <p id="message" role="status"></p>
+        <section id="output" aria-live="polite" hidden>
+          <h3>Itens convertidos</h3>
+          <div class="table-scroll">
+            <table class="results-table">
+              <thead><tr>
+                <th scope="col">Item</th>
+                <th scope="col">Subtotal original</th>
+                <th scope="col">Convertido</th>
+                <th scope="col">Cotação utilizada</th>
+              </tr></thead>
+              <tbody id="converted-items"></tbody>
+            </table>
+          </div>
+          <p>Total na sua moeda:</p>
+          <strong id="result"></strong>
+          <p id="quote"></p>
+        </section>
+      </section>
+
+      <aside class="panel trip-summary">
+        <h2>Resumo da viagem</h2>
+        <dl>
+          <dt>Destino</dt><dd>Lisboa, Portugal</dd>
+          <dt>Duração do exemplo</dt><dd>4 dias</dd>
+          <dt>Viajantes</dt><dd>1 pessoa</dd>
+          <dt>Moedas do exemplo</dt><dd>Euro (EUR) e dólar (USD)</dd>
+        </dl>
+        <hr>
+        <h3>Como usar</h3>
+        <p>Ajuste os gastos estimados e converta o total para saber quanto reservar.</p>
+        <p class="small-text">Valores ilustrativos. Não inclui impostos ou tarifas de câmbio. Não realiza reservas.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>Viagem Exemplo · Projeto acadêmico</span>
+    <a href="/docs">Documentação da API</a>
+  </footer>
+</body>
+</html>

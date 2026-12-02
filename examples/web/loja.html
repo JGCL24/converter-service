@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loja Exemplo — Carrinho</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/loja.js" defer></script>
+</head>
+<body>
+  <div class="example-label">Protótipo de demonstração · Reuso do conversor de moedas</div>
+  <header>
+    <div class="header-content">
+      <a class="site-name" href="/demos/loja">Loja Exemplo</a>
+      <nav aria-label="Menu da loja">
+        <a href="#produtos">Produtos</a>
+        <a href="#carrinho">Carrinho</a>
+        <a href="/demos/viagem">Exemplo de viagem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="breadcrumb">Início / Eletrônicos / Carrinho</p>
+    <h1>Loja de eletrônicos</h1>
+    <section id="produtos" aria-label="Produtos disponíveis">
+      <p>Produtos de fornecedores com preços em moedas diferentes. Adicione ao carrinho para converter o total.</p>
+      <div class="products">
+        <article class="panel">
+          <div class="product-placeholder">Imagem do fone</div>
+          <h2>Fone de ouvido</h2>
+          <p>Fone sem fio com microfone.</p>
+          <strong>US$ 49,90</strong>
+          <button type="button" class="add-product" data-product="fone">Adicionar ao carrinho</button>
+        </article>
+        <article class="panel">
+          <div class="product-placeholder">Imagem do mouse</div>
+          <h2>Mouse sem fio</h2>
+          <p>Mouse para uso no dia a dia.</p>
+          <strong>€ 19,90</strong>
+          <button type="button" class="add-product" data-product="mouse">Adicionar ao carrinho</button>
+        </article>
+        <article class="panel">
+          <div class="product-placeholder">Imagem do teclado</div>
+          <h2>Teclado</h2>
+          <p>Teclado compacto para computador.</p>
+          <strong>US$ 39,90</strong>
+          <button type="button" class="add-product" data-product="teclado">Adicionar ao carrinho</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel description" id="carrinho">
+      <h2>Seu carrinho</h2>
+        <p>Ajuste as quantidades ou remova produtos. O serviço converte cada item e soma o total.</p>
+        <form id="converter" data-context="store">
+          <div class="table-scroll">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Valor unitário</th>
+                  <th scope="col">Moeda</th>
+                  <th scope="col">Qtd.</th>
+                  <th scope="col">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="items"></tbody>
+            </table>
+          </div>
+
+          <label for="to">Moeda do total</label>
+          <select id="to">
+            <option value="BRL">BRL — Real</option>
+            <option value="USD">USD — Dólar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — Libra</option>
+          </select>
+          <button type="submit">Converter carrinho</button>
+        </form>
+
+        <p id="message" role="status"></p>
+        <section id="output" aria-live="polite" hidden>
+          <h3>Itens convertidos</h3>
+          <div class="table-scroll">
+            <table class="results-table">
+              <thead><tr>
+                <th scope="col">Item</th>
+                <th scope="col">Subtotal original</th>
+                <th scope="col">Convertido</th>
+                <th scope="col">Cotação utilizada</th>
+              </tr></thead>
+              <tbody id="converted-items"></tbody>
+            </table>
+          </div>
+          <p>Total na sua moeda:</p>
+          <strong id="result"></strong>
+          <p id="quote"></p>
+        </section>
+      <p class="small-text">Sem frete ou impostos. Esta página não realiza compras.</p>
+    </section>
+
+    <section class="panel description" id="descricao">
+      <h2>Como funciona</h2>
+      <p>Os valores do catálogo são ilustrativos. O carrinho envia os produtos, moedas e quantidades ao serviço compartilhado, que devolve cada subtotal convertido e o total final.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Loja Exemplo · Projeto acadêmico</span>
+    <a href="/docs">Documentação da API</a>
+  </footer>
+</body>
+</html>
